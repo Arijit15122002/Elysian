@@ -1,1 +1,0 @@
-print('Hello from AI agent via MCP!')
