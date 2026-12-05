@@ -1,83 +1,63 @@
-import React, { useState, useEffect } from 'react'
+import React from 'react'
 import { useTheme } from '../../context/contextAPI.js'
 
 import './SplashScreen.css'
 
+const BLOB_PATH = 'M16 28.776C18.087 28.923 20.226 28.554 22.064 27.554C23.891 26.56 25.302 24.941 26.351 23.145C27.36 21.417 27.606 19.422 27.965 17.453C28.342 15.381 28.881 13.327 28.518 11.253C28.118 8.967 27.768 6.158 25.779 4.962C23.705 3.716 21.041 5.56 18.635 5.311C16.641 5.105 14.956 3.67 12.952 3.635C10.662 3.595 8.306 3.921 6.341 5.098C4.236 6.359 2.134 8.128 1.495 10.499C0.858 12.862 2.679 15.152 2.975 17.582C3.271 20.01 1.701 22.906 3.239 24.808C4.808 26.751 7.983 25.99 10.368 26.731C12.303 27.333 13.978 28.634 16 28.776Z'
+
+const WORD = 'Elysian'
+
 function SplashScreen () {
 
-    const { theme } = useTheme();
+    const { theme } = useTheme()
+    const isDark = theme === 'dark'
 
-    const [animate, setAnimate] = useState(false);
-    const [vanish, setVanish] = useState(false);
-    const [opacity, setOpacity] = useState(1);
-
-    //for starting animation
-    useEffect(() => {
-        setAnimate(true);
-    }, []);
-
-
-    //for ELYSIAN animation
-    useEffect(() => {
-        const vanishTimeout = setTimeout(() => {
-        setVanish(true);
-        }, 1000);
-        return () => clearTimeout(vanishTimeout);
-    }, []);
-
-    //for LOGO vanishing animation after ELYSIAN animation
-    useEffect(() => {
-        const timeout = setTimeout(() => {
-        setOpacity(0);
-        }, 2800);
-        return () => clearTimeout(timeout);
-    }, []);
-
-
-  return (
-    <div 
-        className='flex flex-col w-screen h-screen justify-center items-center'
-        style={{
-            '--text-color': theme === 'dark' ? 'white' : 'black', // Set the CSS variable
-        }}
-    >
-        
-        <svg
-        className={`logo ${animate ? 'bounce-animation' : ''}`}
-        width="80px"
-        height="80px"
-        viewBox="-8.96 -8.96 81.92 81.92"
-        xmlns="http://www.w3.org/2000/svg"
-        fill="none"
-        stroke={theme === 'dark' ? '#232323' : '#ffffff'}
-        strokeWidth="3.4560000000000004"
-        style={{ opacity }}
+    return (
+        <div
+            className='es-splash flex flex-col w-screen h-screen justify-center items-center gap-4'
+            style={{
+                '--es-ink': isDark ? '#ffffff' : '#232323',
+                '--es-paper': isDark ? '#232323' : '#ffffff',
+            }}
         >
-        <g id="SVGRepo_bgCarrier" strokeWidth="0">
-            <path
-            transform="translate(-8.96, -8.96), scale(2.56)"
-            d="M16,28.77608844016989C18.08722480732056,28.9229345016092,20.226069316704844,28.554030911097094,22.06404822606628,27.554078566834065C23.891274512663863,26.55997618650965,25.301655032291862,24.940837233758877,26.350876790021303,23.144694380835702C27.360264704750755,21.41674232922008,27.605997130555764,19.421534355793476,27.96474743419822,17.452783362213804C28.342206267599515,15.381363642845832,28.880868819721044,13.326598109867739,28.51788261134611,11.252593327513381C28.117800709024618,8.966633807279699,27.767609506575134,6.157906774241103,25.77867493016255,4.962157758994726C23.705220285267938,3.715595212798414,21.041126918105817,5.559827491721807,18.6346539866626,5.31078858663758C16.641378684622204,5.104510305978147,14.955868236627868,3.669531887164028,12.952249003709845,3.634788135538358C10.662375972255818,3.595080601016794,8.305943821877014,3.9205899287633796,6.341330833142528,5.0976162636318865C4.235699169259146,6.359128802811522,2.134045983228318,8.12901761903313,1.495002634267129,10.498980105783547C0.8578348897747267,12.861986707243503,2.6790913753764776,15.15207268184285,2.9751401562897257,17.581504313415273C3.2710344995181977,20.009668600479998,1.701431093255813,22.9057757254027,3.238745274647558,24.808458141105064C4.808384583038107,26.75114828682803,7.982886521137543,25.989685546869886,10.367834372107112,26.731195026842677C12.303196774826457,27.332922887775105,13.978250275189568,28.63384885808791,16,28.77608844016989"
-            fill={theme === 'dark' ? '#ffffff' : '#232323'}
-            strokeWidth="0"
-            />
-        </g>
-        <g id="SVGRepo_tracerCarrier" strokeLinecap="round" strokeLinejoin="round" />
-        <g id="SVGRepo_iconCarrier">
-            <path d="M31.67 8.33h.66A23.67 23.67 0 0 1 56 32v13.15a10.52 10.52 0 0 1-10.52 10.52h-27A10.52 10.52 0 0 1 8 45.15V32A23.67 23.67 0 0 1 31.67 8.33z" />
-            <circle cx="22" cy="30" r="6" />
-            <circle cx="42" cy="30" r="6" />
-            <path d="m56 8-4 4" />
-        </g>
-        </svg>
+            <div className='es-mark'>
+                <span className='es-glow' />
+                <span className='es-ring' />
+                <span className='es-ring es-ring-late' />
 
-        <div  className={`text-5xl md:text-7xl flex flex-row grand items-end ${vanish ? 'vanish' : ''}`}>
-            {['E', 'l', 'y', 's', 'i', 'a', 'n'].map((letter, index) => (
-            <span key={index} className='letter'>{letter}</span>
-            ))}
+                <svg
+                    className='es-logo'
+                    width='112'
+                    height='112'
+                    viewBox='-8.96 -8.96 81.92 81.92'
+                    fill='none'
+                    aria-hidden='true'
+                >
+                    <path className='es-blob' transform='translate(-8.96 -8.96) scale(2.56)' d={BLOB_PATH} />
+                    <g className='es-face' strokeWidth='3.456' strokeLinecap='round' strokeLinejoin='round'>
+                        <path
+                            className='es-draw'
+                            pathLength='1'
+                            d='M31.67 8.33h.66A23.67 23.67 0 0 1 56 32v13.15a10.52 10.52 0 0 1-10.52 10.52h-27A10.52 10.52 0 0 1 8 45.15V32A23.67 23.67 0 0 1 31.67 8.33z'
+                        />
+                        <circle className='es-eye' cx='22' cy='30' r='6' />
+                        <circle className='es-eye es-eye-right' cx='42' cy='30' r='6' />
+                        <path className='es-draw es-antenna' pathLength='1' d='m56 8-4 4' />
+                    </g>
+                </svg>
+            </div>
+
+            <h1 className='es-word grand text-6xl md:text-8xl' aria-label={WORD}>
+                {WORD.split('').map((letter, index) => (
+                    <span key={index} className='es-letter' style={{ '--i': index }} aria-hidden='true'>
+                        {letter}
+                    </span>
+                ))}
+            </h1>
+
+            <span className='es-line' />
         </div>
-
-    </div>
-  )
+    )
 }
 
 export default SplashScreen
